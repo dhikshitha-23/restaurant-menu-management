@@ -1,1 +1,1 @@
-# restaurant-menu-management
+# restaurant-menu-mangement
