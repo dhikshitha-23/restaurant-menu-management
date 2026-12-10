@@ -2,15 +2,34 @@ const seed = {
   users:[{user:'admin',pass:'MenuPro#Demo26',role:'Admin'}],
   cats:['Appetizers','Soups & Salads','Main Course','Pizzas','Burgers','Desserts','Beverages','Specials'].map((name,i)=>({id:i+1,name})),
   tags:['Vegetarian','Non-Vegetarian','Vegan','Gluten-Free','Dairy-Free','Spicy',"Chef's Special"].map((name,i)=>({id:i+1,name})),
-  items:[
-    {id:1,name:'Paneer Tikka',desc:'Char-grilled cottage cheese',price:220,discount:0,cat:'Appetizers',tags:'Vegetarian, Spicy',status:'Available',image:'',sold:120},
-    {id:2,name:'Chicken Biryani',desc:'Seeraga samba rice and chicken',price:280,discount:10,cat:'Main Course',tags:"Non-Vegetarian, Chef's Special",status:'Available',image:'',sold:210},
-    {id:3,name:'Margherita',desc:'Tomato, mozzarella, basil',price:250,discount:0,cat:'Pizzas',tags:'Vegetarian',status:'New Item',image:'',sold:75}],
+    items:[
+    ['Paneer Tikka','Char-grilled cottage cheese',220,0,'Appetizers','Vegetarian, Spicy','Available',120],
+    ['Chicken 65','Crispy spiced chicken',240,0,'Appetizers','Non-Vegetarian, Spicy','Available',160],
+    ['Gobi Manchurian','Cauliflower in tangy sauce',180,0,'Appetizers','Vegan','Available',90],
+    ['Tomato Soup','Creamy roasted tomato',110,0,'Soups & Salads','Vegetarian','Available',60],
+    ['Sweet Corn Soup','Corn and vegetables',120,0,'Soups & Salads','Vegan','Available',55],
+    ['Greek Salad','Cucumber, olives, feta',190,0,'Soups & Salads','Vegetarian','New Item',30],
+    ['Chicken Biryani','Seeraga samba rice and chicken',280,10,'Main Course',"Non-Vegetarian, Chef's Special",'Available',210],
+    ['Paneer Butter Masala','Paneer in tomato gravy',240,0,'Main Course','Vegetarian','Available',140],
+    ['Veg Fried Rice','Wok-tossed rice',180,0,'Main Course','Vegan','Available',100],
+    ['Margherita','Tomato, mozzarella, basil',250,0,'Pizzas','Vegetarian','New Item',75],
+    ['Farmhouse Pizza','Onion, capsicum, mushroom',320,0,'Pizzas','Vegetarian','Available',80],
+    ['Pepperoni Pizza','Chicken pepperoni and cheese',360,5,'Pizzas','Non-Vegetarian','Available',95],
+    ['Veg Burger','Crispy vegetable patty',140,0,'Burgers','Vegetarian','Available',85],
+    ['Chicken Burger','Grilled chicken patty',180,0,'Burgers','Non-Vegetarian','Available',110],
+    ['Paneer Burger','Spiced paneer patty',170,0,'Burgers','Vegetarian, Spicy','Limited Stock',50],
+    ['Gulab Jamun','Warm syrup dumplings',90,0,'Desserts','Vegetarian','Available',130],
+    ['Chocolate Brownie','Fudgy brownie',150,0,'Desserts','Vegetarian','Available',70],
+    ['Fruit Bowl','Fresh seasonal fruit',120,0,'Desserts','Vegan, Gluten-Free','Available',40],
+    ['Filter Coffee','South Indian coffee',50,0,'Beverages','Vegetarian','Available',200],
+    ['Lime Soda','Fresh lime and soda',60,0,'Beverages','Vegan','Available',115],
+    ['Mango Lassi','Mango yogurt drink',90,0,'Beverages','Vegetarian','Out of Stock',65]
+  ].map(([name,desc,price,discount,cat,tags,status,sold],i)=>({id:i+1,name,desc,price,discount,cat,tags,status,sold,image:''})),
   stock:[{id:1,name:'Paneer (kg)',qty:4,min:5},{id:2,name:'Chicken (kg)',qty:18,min:8},{id:3,name:'Rice (kg)',qty:30,min:10}],
   log:[]
 };
 let db = seed, me = null;
-try { db = JSON.parse(localStorage.getItem('menupro-v2')) || seed; } catch (e) {}
+try { db = JSON.parse(localStorage.getItem('menupro-v3')) || seed; } catch (e) {}
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
@@ -18,7 +37,7 @@ const final = i => Math.round(i.price * (1 - i.discount / 100));
 const low = () => db.stock.filter(s => s.qty <= s.min);
 function save(change) {
   if (change) db.log.unshift({v:db.log.length + 1, change, by:me.user, at:new Date().toLocaleString()});
-  try { localStorage.setItem('menupro-v2', JSON.stringify(db)); } catch (e) {}
+  try { localStorage.setItem('menupro-v3', JSON.stringify(db)); } catch (e) {}
 }
 
 const forms = {
