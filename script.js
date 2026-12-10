@@ -116,7 +116,7 @@ $('#authForm').onsubmit = e => {
     db.users.push(u = d); save();
   } else if (!u || u.pass !== d.pass) return alert('Wrong username or password.');
   me = u; $('#auth').hidden = true; $('#app').hidden = false;
-  $('#who').textContent = '';
+  $('#side h2').textContent = `MenuPro - ${u.role}`;
   e.target.reset(); render();
 };
 $('#logout').onclick = () => location.reload();
